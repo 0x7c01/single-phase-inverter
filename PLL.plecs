@@ -1,0 +1,384 @@
+Plecs {
+  Name          "PLL"
+  Version       "4.7"
+  CircuitModel  "DiscStateSpace"
+  StartTime     "0.0"
+  TimeSpan      "1.0"
+  Timeout       ""
+  Solver        "FixedStepDiscrete"
+  MaxStep       "1e-3"
+  InitStep      "-1"
+  FixedStep     "1e-8"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-3"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "3"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "3"
+  AssertionAction "1"
+  InitializationCommands ""
+  InitialState  "1"
+  SystemState   ""
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  Schematic {
+    Location      [1293, 30; 2570, 1353]
+    ZoomFactor    3.85168
+    SliderPosition [0, 0]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          SineGenerator
+      Name          "Sine Wave"
+      Show          on
+      Position      [45, 95]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Amplitude"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Bias"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Frequency"
+        Value         "50*2*pi"
+        Show          off
+      }
+      Parameter {
+        Variable      "Phase"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "Units"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Scope
+      Name          "Scope"
+      Show          on
+      Position      [280, 90]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Location      [0, 23; 2560, 1373]
+      State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
+"G0AQQByAGUAYQAAAAAA/////wAAAEwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
+"///wAAAJcA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAACXAP///wAAAAMAAA8AAAAAr/w"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAADwAAAABxAP///wAADwAAAAcRAAAA"
+"BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
+"AAAAA=="
+      SavedViews    "AAAAAgAAAAA="
+      HeaderState   "AAAA/wAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAL+AMAAAAHAAAAA"
+"wAAAJYAAAAHAAAAlgAAAAYAAACWAAAABQAAAJYAAAAEAAAAlgAAAAkAAACWAAAACAAAAJYAAA8AAA"
+"AACwEAAAEAAAAAAAAAAAAAAACW/////wAAAIEAAAAAAAAACwAAAJMAAAABAAAAAAAAAJYAAAABAAA"
+"AAAAAAJYAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAB"
+"AAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAADUEAAAABAAAAAAAAA+gAA"
+"AAAIw=="
+      PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      Axes          "1"
+      TimeRange     "0"
+      ScrollingMode "1"
+      SingleTimeAxis "1"
+      Open          "0"
+      Ts            "-1"
+      SampleLimit   "0"
+      XAxisLabel    "Time / s"
+      ShowLegend    "1"
+      Axis {
+        Name          ""
+        AutoScale     1
+        MinValue      0
+        MaxValue      1
+        Signals       {}
+        SignalTypes   [ ]
+        Untangle      0
+        KeepBaseline  off
+        BaselineValue 0
+      }
+      Fourier {
+        SingleXAxis       on
+        AxisLabel         "Frequency / Hz"
+        Scaling           0
+        PhaseDisplay      0
+        ShowFourierLegend off
+        Axis {
+          Name          ""
+          AutoScale     1
+          MinValue      0
+          MaxValue      1
+          Signals       {}
+          Untangle      0
+          KeepBaseline  off
+          BaselineValue 0
+        }
+      }
+    }
+    Component {
+      Type          CScript
+      Name          "C-Script"
+      Show          on
+      Position      [160, 95]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "DialogGeometry"
+        Value         "[0 34 3840 2054]"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumInputs"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumOutputs"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumContStates"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumDiscStates"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "NumZCSignals"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "DirectFeedthrough"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Ts"
+        Value         "1/20e3"
+        Show          off
+      }
+      Parameter {
+        Variable      "Parameters"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "LangStandard"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "GnuExtensions"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "RuntimeCheck"
+        Value         "2"
+        Show          off
+      }
+      Parameter {
+        Variable      "Declarations"
+        Value         "#include <math.h>\n"
+"#define Vin InputSignal(0,0)\n"
+"#define Vout OutputSignal(0,0)\n"
+"#define float32_t float\n"
+"#define PI 3.141592654f\n"
+"typedef struct {\n"
+"\tfloat32_t input;\n"
+"\tfloat32_t K;\n"
+"\tfloat32_t w;\n"
+"\tfloat32_t Ts;\n"
+"\t\n"
+"\tfloat32_t Integrator_Dz;\n"
+"\tfloat32_t Integrator_Qz;\n"
+"\tfloat32_t Integrator_Qz_B;\n"
+"}sogi_t;\n"
+"\n"
+"typedef struct{\n"
+"\tfloat32_t input;\n"
+"\tfloat32_t phase_output;\n"
+"\tfloat32_t loop_filter_kp;\n"
+"\tfloat32_t loop_filter_ki;\n"
+"\tfloat32_t ke;\n"
+"\tfloat32_t angle_freq;\n"
+"\tfloat32_t update_period;\n"
+"\tfloat32_t center_angle_freq;\n"
+"\tfloat32_t loop_filter_sum;\n"
+"\tsogi_t sogi;\n"
+"}single_phase_sogi_pll;\n"
+"\n"
+"\n"
+"void SOGI_Compute(sogi_t *sogi){\n"
+"\tfloat32_t error = 0.0f;\n"
+"\terror = sogi->input - sogi->Integrator_Dz;\n"
+"\terror = sogi->K * error;\n"
+"\terror -= sogi->Integrator_Qz_B * sogi->w;\n"
+"\terror *= sogi->w;\n"
+"\tsogi->Integrator_Dz += error * sogi->Ts;\n"
+"\tsogi->Integrator_Qz_B += sogi->Integrator_Dz * sogi->Ts;\n"
+"\tsogi->Integrator_Qz = sogi->Integrator_Qz_B * sogi->w;\n"
+"}\n"
+"\n"
+"void park_transform(float32_t Ia, float32_t Ib, float32_t theta, float32_t *I"
+"d, float32_t *Iq) {\n"
+"    float32_t cos_theta = cosf(theta);\n"
+"    float32_t sin_theta = sinf(theta);\n"
+"    *Id = Ia * cos_theta + Ib * sin_theta;\n"
+"    *Iq = -Ia * sin_theta + Ib * cos_theta;\n"
+"}\n"
+"\n"
+"void single_phase_sogi_pll_compute(single_phase_sogi_pll *s){\n"
+"\tfloat error = 0.0;\n"
+"\tfloat Iq = 0.0f;\n"
+"\ts->sogi.w = s->angle_freq;\n"
+"\tSOGI_Compute(&s->sogi);\n"
+"\tpark_transform(s->sogi.Integrator_Dz,s->sogi.Integrator_Qz,s->phase_output,"
+"&error,&Iq);\n"
+"\ts->loop_filter_sum += error * s->loop_filter_ki;\n"
+"\ts->angle_freq = error * s->loop_filter_kp + s->center_angle_freq + s->loop_"
+"filter_sum;\n"
+"\ts->phase_output += s->angle_freq * s->update_period;\n"
+"\n"
+"\tif(s->phase_output > 2.0f * PI){\n"
+"\t\ts->phase_output -= 2.0f * PI;\n"
+"\t}\n"
+"}\n"
+"sogi_t sogi_filter = {\n"
+"\t.input = 0.0f,\n"
+"\t.K = 0.05f,\n"
+"\t.w = 50.0f * 2.0f * PI,\n"
+"\t.Ts = 1.0f/20e3,\n"
+"};\n"
+"\n"
+"single_phase_sogi_pll PLL_S = {\n"
+"\t.ke = 0.5,\n"
+"\t.loop_filter_kp = 0.05,\n"
+"\t.loop_filter_ki = 1.0,\n"
+"\t.update_period = 1.0f/20e3,\n"
+"\t.center_angle_freq = 50.0f * 2.0f * PI,\n"
+"};"
+        Show          off
+      }
+      Parameter {
+        Variable      "StartFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "OutputFcn"
+        Value         "PLL_S.sogi.input = Vin;\n"
+"single_phase_sogi_pll_compute(&PLL_S);\n"
+"Vout = PLL_S.phase_output;"
+        Show          off
+      }
+      Parameter {
+        Variable      "UpdateFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "DerivativeFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "TerminateFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "StoreCustomStateFcn"
+        Value         ""
+        Show          off
+      }
+      Parameter {
+        Variable      "RestoreCustomStateFcn"
+        Value         ""
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux"
+      Show          off
+      Position      [235, 90]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Width"
+        Value         "2"
+        Show          off
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux"
+      SrcTerminal   1
+      DstComponent  "Scope"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "C-Script"
+      SrcTerminal   2
+      DstComponent  "Mux"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Sine Wave"
+      SrcTerminal   1
+      Points        [105, 95]
+      Branch {
+        DstComponent  "C-Script"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [105, 65; 220, 65]
+        DstComponent  "Mux"
+        DstTerminal   2
+      }
+    }
+  }
+}
+DemoSignature "WBI2y9vYTvVUhlmi6lLNSDqEcE7dkfxIa7i5RDSB1xg="
